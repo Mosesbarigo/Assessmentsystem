@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title id="tabTitle">Maths</title>
+
+    <style>
+
+
+        
+  .nav {
+    background: #333 url(Images/Logos.PNG) no-repeat left center;
+    display: flex;
+    justify-content: center; /* Center items horizontally */
+    align-items: center; /* Align items vertically */
+    background-color: #333;
+    padding: 13px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+        
+        
+.dropdown-container {
+    position: relative;
+    margin-left: 50px; /* Space between title and dropdown */
+}
+
+.subject-btn {
+    background-color: white; /* Change background to white */
+    color: #333; /* Dark text color for contrast */
+    padding: 2px 10px; /* Ensure consistent padding */
+    border: 1px solid #ccc; /* Optional: Add a border */
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s; /* Smooth transition for background color */
+}
+
+.subject-btn:hover {
+    background-color: #f1f1f1; /* Light grey background on hover */
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: white; /* Set dropdown background to white */
+    min-width: 100%; /* Match the width of the button */
+    border: 1px solid #ccc; /* Optional: Add a border to match button */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    z-index: 1;
+    padding: 0; /* Remove padding from dropdown if needed */
+}
+
+.subject-link {
+    color: black;
+    padding: 10px 14px; /* Ensure padding is consistent */
+    text-decoration: none;
+    display: block;
+    font-size:12px; /* Keep the font size */
+    background-color: white; /* Ensure link background is white */
+}
+
+.subject-link:hover {
+    background-color: #f1f1f1; /* Change hover color to light grey */
+}
+
+.dropdown-content.show {
+    display: block; /* Show dropdown when the button is clicked */
+}
+        
+ 
+        
+        
+        /* Styling */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: white;
+            text-align: center;
+        }
+
+        .nav {
+            background: #333 url(Images/Logos.PNG) no-repeat left center;
+            display: flex;
+            justify-content: flex-start;
+            background-color: #333;
+            padding: 13px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .nav a {
+            color: white;
+            padding: 10px 40px;
+            text-decoration: none;
+            background-color: green;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+        
+        .nav h2{
+            
+            color:white;
+            font-family: Arial Nova;
+            font-size: 30px;
+            text-align: center;
+     
+        }
+        
+
+        .nav a {
+            color: white;
+            padding: 6px 12px; /* Reduced padding */
+            text-decoration: none;
+            background-color: green;
+            border-radius: 3px; /* Slightly smaller border radius */
+            margin-right: 8px; /* Reduced right margin */
+            font-size: 12px; /* Reduced font size */
+        }
+
+        .nav a:hover {
+            background-color: #666; /* Define hover effect */
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1087px;
+            margin: 20px auto;
+            padding: 5px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 2px;
+            background: linear-gradient(rgba(0, 128, 0, 0.5), rgba(0, 255, 0, 0.1)), url(Images/Back.jpg);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        h1 {
+            color: white;
+            background-color: slategrey;
+            border-radius: 5px;
+            position: sticky;
+            top: 50px;
+            z-index: 5;
+        }
+
+        .top-fields {
+            border: 2px solid #ccc;
+            padding: 5px;
+        }
+
+        .top-fields input {
+            padding: 8px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            font-size: 12px;
+            text-align: center;
+            color: black;
+            background-color: #DFFFD6;
+        }
+
+        .form-grid input {
+            width: 55px;
+            color: white;
+            border-color: white;
+            border-radius: 5px;
+            padding: 5px;
+            background-color: black;
+        }
+
+        .form-grid2 input {
+            width: 55px;
+            color: white;
+            border-color: white;
+            border-radius: 5px;
+            padding: 5px;
+            background-color: black;
+        }
+
+        .btn {
+            padding: 8px;
+            background-color: orange;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s;
+            margin-top: 10px;
+            width: 15%;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:hover {
+            background-color: grey;
+        }
+
+        .locked {
+            background-color: #f0f0f0;
+            border: 1px solid #ddd;
+            color: #999;
+            padding: 8px;
+        }
+
+        #searchBar {
+            padding: 12px 20px;
+            font-size: 12px;
+            width: 130px;
+            height: 5px;
+            border: 3px solid #ccc;
+            border-radius: 6px;
+            background-color: #e8fff4;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.8);
+        }
+
+        .table-wrapper {
+            max-height: 200px;
+            overflow-y: auto;
+            overflow-x: auto;
+            margin-top: 20px;
+            border: 2px solid #999;
+            background: white;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            border: 1px solid blue;
+            padding: 8px;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        th {
+            background-color: darkslategrey;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        
+        #classFilter {
+            padding: 7px; /* Padding inside the dropdown */
+            border: 1px solid #ccc; /* Border for the dropdown */
+            border-radius: 4px; /* Rounded corners */
+            background-color: #e8fff4; /* Light background color */
+            color: black; /* Text color */
+            font-size: 14px; /* Font size */
+            appearance: none; /* Remove the default styling of the dropdown */
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+        }
+        
+        
+        #sortingOptions {
+            padding: 8px; /* Add padding to increase the clickable area */
+            border: 1px solid #ccc; /* Light grey border */
+            border-radius: 4px; /* Slightly rounded corners */
+            background-color: #e8fff4; /* White background */
+            color: #333; /* Dark text for contrast */
+            font-size: 14px; /* Set font size */
+            appearance: none; /* Remove default styling */
+            background-image: url('path/to/your/arrow-icon.png'); /* Custom dropdown arrow */
+            background-repeat: no-repeat; /* Prevent background from repeating */
+            background-position: right 10px center; /* Position the arrow */
+            background-size: 10px; /* Size for the dropdown icon */
+
+        }
+
+        #sortingOptions:focus {
+            border-color: #4CAF50; /* Green border on focus */
+            outline: none; /* Remove the default outline */
+        }
+
+        #sortingOptions option {
+            padding: 10px; /* Add padding to the options */
+        }
+
+        
+
+    </style>
+</head>
+
+<body>
+
+
+<div class="nav">
+    <h2 style="text-align: center;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Huonville Primary School Online  Assessment System</h2>
+
+    <div class="dropdown-container" style="display: inline-block; margin-left: 20px;">
+        <a href="1.html" onclick="setSubject('Sub01', 'Sub 1')" style="background-color: blue; color: white; padding: 5px 10px; text-decoration: none;">Sub01</a>
+        <a href="2.html">Sub02</a>
+
+    </div>
+</div>
+<div class="container">
+        <h1>Assessment Details</h1>
+         
+        <input list="nameSuggestions" id="searchBar" placeholder="Search by Name" oninput="filterNameOptions()">
+        <datalist id="nameSuggestions"></datalist>
+        <button class="btn" onclick="searchData()">Search</button>
+        <button class="btn" onclick="clearForm()">Clear</button>
+
+        <br><br>
+
+        <div class="top-fields">
+            <input type="text" id="name" placeholder="Name" required onblur="this.value = toProperCase(this.value)">
+            <input type="number" id="grade" placeholder="Grade" required>
+            <input type="text" id="class" placeholder="Class" required onblur="this.value = this.value.toUpperCase()">
+        </div>
+    
+        <br>
+
+        <form id="dataCollectionForm">
+            <div class="form-grid">
+                <input type="text" id="subject" value="Sub01" class="subject-input" required readonly>
+                <input type="number" id="a1" placeholder="A1" oninput="calculateTotal()">
+                <input type="number" id="a2" placeholder="A2" oninput="calculateTotal()">
+                <input type="number" id="a3" placeholder="A3" oninput="calculateTotal()">
+                <input type="number" id="a4" placeholder="A4" oninput="calculateTotal()">
+                <input type="number" id="a5" placeholder="A5" oninput="calculateTotal()">
+                <input type="number" id="a6" placeholder="A6" oninput="calculateTotal()">
+                <input type="number" id="a7" placeholder="A7" oninput="calculateTotal()">
+                <input type="number" id="a8" placeholder="A8" oninput="calculateTotal()">
+                <input type="number" id="a9" placeholder="A9" oninput="calculateTotal()">
+                <input type="number" id="a10" placeholder="A10" oninput="calculateTotal()">
+                <input type="number" id="a11" placeholder="A11" oninput="calculateTotal()">
+                <input type="number" id="a12" placeholder="A12" oninput="calculateTotal()">
+                <input type="text" id="total" class="locked" placeholder="Total" readonly>
+            </div>
+            
+            <button type="submit" class="btn">Submit</button>
+            </form>
+
+       
+        
+        <br>
+
+        <form id="dataCollectionForm2">
+            <div class="form-grid2">
+                <input type="text" id="subject2" value="Sub01" class="subject-input" required readonly>
+                <input type="number" id="b1" placeholder="A1" oninput="calculateTotal2()">
+                <input type="number" id="b2" placeholder="A2" oninput="calculateTotal2()">
+                <input type="number" id="b3" placeholder="A3" oninput="calculateTotal2()">
+                <input type="number" id="b4" placeholder="A4" oninput="calculateTotal2()">
+                <input type="number" id="b5" placeholder="A5" oninput="calculateTotal2()">
+                <input type="number" id="b6" placeholder="A6" oninput="calculateTotal2()">
+                <input type="number" id="b7" placeholder="A7" oninput="calculateTotal2()">
+                <input type="number" id="b8" placeholder="A8" oninput="calculateTotal2()">
+                <input type="number" id="b9" placeholder="A9" oninput="calculateTotal2()">
+                <input type="number" id="b10" placeholder="A10" oninput="calculateTotal2()">
+                <input type="number" id="b11" placeholder="A11" oninput="calculateTotal2()">
+                <input type="number" id="b12" placeholder="A12" oninput="calculateTotal2()">
+                <input type="text" id="total2" class="locked" placeholder="Total" readonly>
+            </div>
+        </form>
+        
+        <!-- 3x Buttons -->
+        <button type="button" class="btn" onclick="exportToCSV()">Export to CSV</button>
+        <button type="button" class="btn" onclick="exportToPDF()">Export to PDF</button>
+        <button type="button" class="btn" onclick="clearTable()">Clear Table</button>
+
+        <select id="classFilter" onchange="filterByClass()">
+            <option value="">Class</option>
+            <!-- Options will be filled with unique classes from students data -->
+        </select>
+
+        <!-- Sorting options -->
+        <select id="sortingOptions" onchange="sortStudents()">
+            <option value="name">Sort by Name (A-Z)</option>
+            <option value="rank">Sort by Rank</option>
+        </select>
+        <br>
+
+        <!-- Data display Table -->
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Grade</th>
+                        <th>Class</th>
+                        <th>Subject</th>
+                        <th>A1</th>
+                        <th>A2</th>
+                        <th>A3</th>
+                        <th>A4</th>
+                        <th>A5</th>
+                        <th>A6</th>
+                        <th>A7</th>
+                        <th>A8</th>
+                        <th>A9</th>
+                        <th>A10</th>
+                        <th>A11</th>
+                        <th>A12</th>
+                        <th>Total</th>
+                        <th>%</th>
+                        <th>Grading</th>
+                        <th>Rank</th>
+                    </tr>
+                </thead>
+                <tbody id="data-table-body"></tbody>
+            </table>
+        </div>
+
+
+    <!-- Grading Fields -->
+    <div class="top-fields" style="margin-top: 5px; background-color: darkslategrey; color: white; font-size: 14px;">
+
+        <h3 style="font-size: 20px; color: lightgoldenrodyellow;">Grading Scale</h3>
+
+        <label for="gradeA" style="color: lightgoldenrodyellow;">Grade A:</label>
+        <input type="number" id="gradeA" placeholder="90" value="90" style="font-size: 14px; color: red;">
+
+        <label for="gradeB" style="color: lightgoldenrodyellow;">Grade B:</label>
+        <input type="number" id="gradeB" placeholder="80" value="80" style="font-size: 14px; color: red;">
+
+        <label for="gradeC" style="color: lightgoldenrodyellow;">Grade C:</label>
+        <input type="number" id="gradeC" placeholder="70" value="70" style="font-size: 14px; color: red;">
+
+        <label for="gradeD" style="color: lightgoldenrodyellow;">Grade D:</label>
+        <input type="number" id="gradeD" placeholder="60" value="60" style="font-size: 14px; color: red;">
+    </div>
+
+ </div>  
+        
+    
+    
+    
+    
+    
+    
+        <script>
+            
+            let editingRow = null;
+            let students = [];
+            const studentTotalIndex = 16; // Index of "Total" in student.data array
+            const studentPercentageIndex = 17; // Index of "%" in student.data array
+            const studentGradingIndex = 18; // Index of "Grading" in student.data array
+            const studentRankIndex = 19; // Index of "Rank" in student.data array
+
+            function toProperCase(str) {
+                return str.replace(/\w\S*/g, function (txt) {
+                    return txt.charAt(0).toUpperCase() + txt.substring(1).toLowerCase();
+                });
+            }
+            
+            
+            
+
+            
+
+window.onload = function () {
+    const savedStudents = JSON.parse(localStorage.getItem("students"));
+    if (savedStudents) {
+        students = savedStudents.map(student => {
+            if (!student.data || !Array.isArray(student.data)) {
+                student.data = Array(20).fill(""); // Adjust size as needed
+            }
+            return student;
+        });
+        buildTable(); // Build table with loaded data
+        rankStudents(); // Rank students
+        updateGrades(); // Recalculate grades based on loaded data
+    }
+
+    // Restore b1-b12 values
+    for (let i = 1; i <= 12; i++) {
+        const value = localStorage.getItem(`b${i}`);
+        if (value !== null) {
+            document.getElementById(`b${i}`).value = value;
+        }
+    }
+    // Restore total2
+    const savedTotal2 = localStorage.getItem("total2");
+    if (savedTotal2 !== null) {
+        document.getElementById("total2").value = savedTotal2;
+        // Recalculate grades here as well, since total2 affects percentage
+        updateGrades();
+    }
+    populateClassFilter(); // Populate class filter dropdown
+};
+            
+            
+
+            function buildTable() {
+                const tbody = document.getElementById("data-table-body");
+                tbody.innerHTML = ''; // Clear existing rows
+                students.forEach(student => {
+                    const row = document.createElement("tr");
+                    const studentData = student.data;
+
+                    if (studentData.length >= 20) { // Ensure there are enough data columns
+                        studentData.forEach((value, index) => {
+                            const td = document.createElement("td");
+                            td.textContent = value;
+                            row.appendChild(td);
+                        });
+                        tbody.appendChild(row);
+                    }
+                });
+            }
+            
+
+            
+
+            function calculateTotal() {
+                const inputs = document.querySelectorAll(".form-grid input[type='number']");
+                let total = 0;
+                inputs.forEach(input => {
+                    total += parseFloat(input.value) || 0;
+                });
+                document.getElementById("total").value = total;
+            }
+            
+
+            function calculateTotal2() {
+                const inputs = document.querySelectorAll(".form-grid2 input[type='number']");
+                let total2 = 0;
+                inputs.forEach(input => {
+                    total2 += parseFloat(input.value) || 0;
+                });
+                document.getElementById("total2").value = total2;
+
+                // Save total2 value to local storage
+                localStorage.setItem("total2", total2); // Save to local storage
+
+                // Update the table headers A1-A12 with b1-b12 values and save to local storage
+                for (let i = 1; i <= 12; i++) {
+                    const bValue = document.getElementById(`b${i}`).value;
+                    const aHeader = document.querySelector(`th:nth-child(${i + 4})`); // A columns start from 5th header
+                    if (aHeader) {
+                        const headerText = bValue ? `A${i}: ${bValue}` : `A${i}`; // Set header with value or just A1, A2
+                        aHeader.textContent = headerText;
+
+                        // Save the header value to local storage
+                        localStorage.setItem(`a${i}`, headerText);
+                    }
+                }
+
+                // Recalculate grades when total2 changes
+                updateGrades();
+            }
+            
+            
+            
+            function updateGrades() {
+    const gradeA = parseFloat(document.getElementById("gradeA").value) || 90;
+    const gradeB = parseFloat(document.getElementById("gradeB").value) || 80;
+    const gradeC = parseFloat(document.getElementById("gradeC").value) || 70;
+    const gradeD = parseFloat(document.getElementById("gradeD").value) || 60;
+
+    students.forEach(student => {
+        const totalScore = parseFloat(student.data[studentTotalIndex]);
+        const percentageStr = student.data[studentPercentageIndex];
+        const percentage = percentageStr ? parseFloat(percentageStr.replace('%','')) : 0;
+
+        let grading;
+        if (percentage >= gradeA) grading = 'A';
+        else if (percentage >= gradeB) grading = 'B';
+        else if (percentage >= gradeC) grading = 'C';
+        else if (percentage >= gradeD) grading = 'D';
+        else grading = 'F';
+
+        student.data[studentGradingIndex] = grading; // Update grading
+    });
+    buildTable(); // Refresh table to show updated grades
+}
+
+            
+            
+            function recalculateAllPercentagesAndGrades() {
+    students.forEach(student => {
+        const totalScore = parseFloat(student.data[studentTotalIndex]);
+        const percentage = calculatePercentage(totalScore);
+        student.data[studentPercentageIndex] = percentage;
+    });
+    updateGrades();
+    buildTable();
+}
+            
+
+            document.getElementById("dataCollectionForm").addEventListener("submit", function (event) {
+                event.preventDefault();
+                const name = document.getElementById("name").value;
+                const grade = document.getElementById("grade").value;
+                const className = document.getElementById("class").value;
+                const subject = document.getElementById("subject").value;
+                const total = parseFloat(document.getElementById("total").value);
+                const scores = Array.from(document.querySelectorAll(".form-grid input[type='number']"))
+                    .map(input => input.value || "0");
+
+                const gradeIndex = calculateGrading(total);
+                const percentage = calculatePercentage(total);
+
+                const rowData = [name, grade, className, subject, ...scores, total, percentage, gradeIndex];
+
+                // Check for existing student
+                let existingRow = null;
+                const rows = document.querySelectorAll("#data-table-body tr");
+                rows.forEach(row => {
+                    if (row.children[0].textContent === name) {
+                        existingRow = row;
+                    }
+                });
+
+                if (existingRow) {
+                    // Update existing student data
+                    rowData.forEach((value, index) => {
+                        existingRow.children[index].textContent = value;
+                    });
+
+                    const studentIndex = students.findIndex(student => student.name === name);
+                    if (studentIndex !== -1) {
+                        students[studentIndex].data = rowData;
+                    }
+                } else {
+                    // Add new student data
+                    const row = document.createElement("tr");
+                    rowData.push(""); // Placeholder for Rank
+                    rowData.forEach(value => {
+                        const td = document.createElement("td");
+                        td.textContent = value;
+                        row.appendChild(td);
+                    });
+
+                    document.getElementById("data-table-body").appendChild(row);
+                    students.push({ name, data: rowData });
+                }
+
+                clearForm();
+                rankStudents(); // Re-rank students when a new entry is added or updated
+            });
+            
+            
+            
+            document.getElementById("dataCollectionForm2").addEventListener("submit", function (event) {
+            event.preventDefault(); // Prevents form submission.
+
+            // Save b1-b12 values in local storage when form is submitted
+            for (let i = 1; i <= 12; i++) {
+                localStorage.setItem(`b${i}`, document.getElementById(`b${i}`).value);
+            }
+
+            // Save total2 value in local storage
+            localStorage.setItem("total2", document.getElementById("total2").value);
+        });
+            
+            
+            
+
+            
+          function calculatePercentage(total) {
+    const total2 = parseFloat(document.getElementById("total2").value) || 0; // Get total2 value for division
+    return total2 > 0 ? Math.round((total / total2 * 100)) + '%' : '0%'; // Calculate percentage based on total2 without decimal
+}  
+            
+            
+
+
+        function calculateGrading(total) {
+        const gradeA = parseFloat(document.getElementById("gradeA").value) || 90;
+        const gradeB = parseFloat(document.getElementById("gradeB").value) || 80;
+        const gradeC = parseFloat(document.getElementById("gradeC").value) || 70;
+        const gradeD = parseFloat(document.getElementById("gradeD").value) || 60;
+
+        if (total >= gradeA) return 'A';
+        else if (total >= gradeB) return 'B';
+        else if (total >= gradeC) return 'C';
+        else if (total >= gradeD) return 'D';
+        else return 'F';
+    } 
+
+    function rankStudents() {
+                // Sort students first by total score, then by name to ensure consistent ordering
+                students.sort((a, b) => {
+                    return b.data[studentTotalIndex] - a.data[studentTotalIndex] || a.data[0].localeCompare(b.data[0]);
+                });
+
+                let currentRank = 1;
+                let lastScore = null;
+
+                students.forEach((student, index) => {
+                    if (lastScore === student.data[studentTotalIndex]) {
+                        // If the score is the same as the last one, assign the same rank
+                        student.data[studentRankIndex] = currentRank.toString();
+                    } else {
+                        // If the score is different, update the rank
+                        currentRank = index + 1; // It is index + 1 because we display ranks starting from 1
+                        student.data[studentRankIndex] = currentRank.toString();
+                    }
+                    lastScore = student.data[studentTotalIndex]; // Update the last score to the current
+                });
+
+                buildTable(); // Refresh the table after ranking
+                localStorage.setItem("students", JSON.stringify(students)); // Store updated data
+            }
+
+            
+            
+            
+            
+            
+            
+
+            function filterNameOptions() {
+                const input = document.getElementById("searchBar");
+                const suggestions = document.getElementById("nameSuggestions");
+                const searchValue = input.value.toLowerCase();
+                suggestions.innerHTML = ""; // Clear previous suggestions
+
+                if (!searchValue) return; // No search term
+
+                const matched = students
+                    .map(s => s.name)
+                    .filter((name, index, self) => name.toLowerCase().includes(searchValue) && self.indexOf(name) === index);
+
+                matched.forEach(name => {
+                    const option = document.createElement("option");
+                    option.value = name;
+                    suggestions.appendChild(option);
+                });
+            }
+
+            function searchData() {
+                const searchValue = document.getElementById("searchBar").value.toLowerCase();
+                const rows = document.querySelectorAll("#data-table-body tr");
+                rows.forEach(row => {
+                    if (row.children[0].textContent.toLowerCase() === searchValue) {
+                        const cells = row.children;
+                        document.getElementById("name").value = cells[0].textContent;
+                        document.getElementById("grade").value = cells[1].textContent;
+                        document.getElementById("class").value = cells[2].textContent;
+                        document.getElementById("subject").value = cells[3].textContent;
+                        for (let i = 4; i < cells.length - 4; i++) {
+                            document.getElementById(`a${i - 3}`).value = cells[i].textContent;
+                        }
+                        document.getElementById("total").value = cells[cells.length - 4].textContent; // Last total value cell
+                    }
+                });
+            }
+            
+            
+            function populateClassFilter() {
+                const classFilter = document.getElementById("classFilter");
+                const uniqueClasses = [...new Set(students.map(student => student.data[2]))]; // Assuming class is the 3rd column
+                uniqueClasses.forEach(className => {
+                    if (className) {
+                        const option = document.createElement("option");
+                        option.value = className;
+                        option.textContent = className;
+                        classFilter.appendChild(option);
+                    }
+                });
+            }
+
+        function filterByClass() {
+            const selectedClass = document.getElementById("classFilter").value;
+            const tbody = document.getElementById("data-table-body");
+            tbody.innerHTML = ''; // Clear existing rows
+
+            students.forEach(student => {
+                if (!selectedClass || student.data[2] === selectedClass) { // Column 3 is the class column
+                    const row = document.createElement("tr");
+
+                    student.data.forEach(value => {
+                        const td = document.createElement("td");
+                        td.textContent = value;
+                        row.appendChild(td);
+                    });
+                    tbody.appendChild(row);
+                }
+            });
+        }
+            
+            window.onload = function () {
+                const savedStudents = JSON.parse(localStorage.getItem("students"));
+                if (savedStudents) {
+                    students = savedStudents.map(student => {
+                        if (!student.data || !Array.isArray(student.data)) {
+                            student.data = Array(20).fill(""); // Adjusted to expect 20 columns
+                        }
+                        return student;
+                    });
+                }
+
+                // Restore b1-b12 values from local storage
+                for (let i = 1; i <= 12; i++) {
+                    const storedValue = localStorage.getItem(`b${i}`);
+                    if (storedValue !== null) {
+                        document.getElementById(`b${i}`).value = storedValue;
+                    }
+                }
+
+                // Restore total2 from local storage
+                const savedTotal2 = localStorage.getItem("total2");
+                if (savedTotal2 !== null) {
+                    document.getElementById("total2").value = savedTotal2; // Set total2 input field
+                }
+
+                populateClassFilter(); // Populate class filter dropdown on load
+                buildTable(); // Optionally call this to build the table with all students initially
+            };
+            
+                        document.querySelectorAll('#gradeA, #gradeB, #gradeC, #gradeD').forEach(input => {
+    input.addEventListener('input', updateGrades);
+});
+    
+            
+            
+   
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+
+            
+
+            function clearForm() {
+                document.getElementById("name").value = "";
+                document.getElementById("grade").value = "";
+                document.getElementById("class").value = "";
+                document.getElementById("total").value = "";
+
+                for (let i = 1; i <= 12; i++) {
+                    document.getElementById(`a${i}`).value = "";
+                }
+
+                document.getElementById("searchBar").value = "";
+                filterNameOptions();
+            }
+
+            function clearTable() {
+                if (confirm("Are you sure you want to clear the table?")) {
+                    students = [];
+                    localStorage.removeItem("students");
+                    document.getElementById("data-table-body").innerHTML = "";
+                }
+            }
+
+            function exportToCSV() {
+                const filename = prompt("Enter file name for CSV export:", "students");
+                if (!filename) return;
+
+                const rows = [];
+                const header = ["Name", "Grade", "Class", "Subject"];
+
+                // Dynamically capture the headers for A1-A12 from the table
+                for (let i = 1; i <= 12; i++) {
+                    const aHeader = document.querySelector(`th:nth-child(${i + 4})`); // A columns are at 5th to 16th index
+                    header.push(aHeader.textContent);
+                }
+
+                header.push("Total", "%", "Grading", "Rank");
+                rows.push(header);
+
+                // Get the selected class for filtering the export
+                const selectedClass = document.getElementById("classFilter").value;
+
+                students.forEach(student => {
+                    if (!selectedClass || student.data[2] === selectedClass) { // Column 3 is the class column
+                        rows.push(student.data);
+                    }
+                });
+
+                const csvContent = rows.map(row => row.join(",")).join("\n");
+                const blob = new Blob([csvContent], { type: "text/csv" });
+                const link = document.createElement("a");
+                link.href = URL.createObjectURL(blob);
+                link.download = `${filename}.csv`;
+                link.click();
+            }
+
+            
+            function sortStudents() {
+                const sortingOption = document.getElementById("sortingOptions").value;
+
+                if (sortingOption === "name") {
+                    students.sort((a, b) => a.name.localeCompare(b.name));
+                } else if (sortingOption === "rank") {
+                    // Assuming rank is stored as a number in the last column (index 19)
+                    students.sort((a, b) => {
+                        const rankA = parseInt(a.data[studentRankIndex]) || Infinity; // default to Infinity if not a number
+                        const rankB = parseInt(b.data[studentRankIndex]) || Infinity; 
+                        return rankA - rankB; // Ascending order
+                    });
+                }
+
+                buildTable(); // Refresh the table to display sorted data
+            }
+
+            
+
+            function exportToPDF() {
+                const filename = prompt("Enter file name for PDF export:", "students");
+                if (!filename) return;
+
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF('l', 'pt', 'a4'); // 'l' for landscape orientation
+                const rows = [];
+
+                // Get the selected class for filtering the export
+                const selectedClass = document.getElementById("classFilter").value;
+
+                students.forEach(student => {
+                    if (!selectedClass || student.data[2] === selectedClass) { // Column 3 is the class column
+                        rows.push(student.data);
+                    }
+                });
+
+                const header = [["Name", "Grade", "Class", "Subject"]];
+
+                // Dynamically capture the headers for A1-A12 from the table
+                for (let i = 1; i <= 12; i++) {
+                    const aHeader = document.querySelector(`th:nth-child(${i + 4})`); // A columns are at 5th to 16th index
+                    header[0].push(aHeader.textContent);
+                }
+
+                header[0].push("Total", "%", "Grading", "Rank");
+
+                doc.autoTable({
+                    head: header,
+                    body: rows
+                });
+
+                doc.save(`${filename}.pdf`);
+            }
+
+            // Save b1-b12 values in local storage when input changes
+            for (let i = 1; i <= 12; i++) {
+                document.getElementById(`b${i}`).addEventListener('input', function () {
+                    localStorage.setItem(`b${i}`, this.value);
+                    calculateTotal2(); // Automatically call the function to update total2 and headers
+                });
+            }
+            
+            
+   
+            
+            function setSubject(subject, tabId) {
+        // Replace the current subject and tab ID
+        document.getElementById("subject").value = subject;
+        // Update the page content for the new subject and tab ID
+        // ...
+    }
+            
+            function setSubject(subject, tabId) {
+    // Remove all existing content
+    document.getElementById("container").innerHTML = "";
+
+    // Update the page content for the new subject and tab ID
+    if (tabId === "Sub 1") {
+        // Add content for Subject 1
+        const html = `
+            <h1>Assessment Details for Subject 1</h1>
+            <!-- Add form fields and other content for Subject 1 -->
+        `;
+        document.getElementById("container").innerHTML = html;
+    } else if (tabId === "Sub 2") {
+        // Add content for Subject 2
+        const html = `
+            <h1>Assessment Details for Subject 2</h1>
+            <!-- Add form fields and other content for Subject 2 -->
+        `;
+        document.getElementById("container").innerHTML = html;
+    } else if (tabId === "Sub 3") {
+        // Add content for Subject 3
+        const html = `
+            <h1>Assessment Details for Subject 3</h1>
+            <!-- Add form fields and other content for Subject 3 -->
+        `;
+        document.getElementById("container").innerHTML = html;
+    } else if (tabId === "Sub 4") {
+        // Add content for Subject 4
+        const html = `
+            <h1>Assessment Details for Subject 4</h1>
+            <!-- Add form fields and other content for Subject 4 -->
+        `;
+        document.getElementById("container").innerHTML = html;
+    } else if (tabId === "Sub 5") {
+        // Add content for Subject 5
+        const html = `
+            <h1>Assessment Details for Subject 5</h1>
+            <!-- Add form fields and other content for Subject 5 -->
+        `;
+        document.getElementById("container").innerHTML = html;
+    } else if (tabId === "Sub 6") {
+        // Add content for Subject 6
+        const html = `
+            <h1>Assessment Details for Subject 6</h1>
+            <!-- Add form fields and other content for Subject 6 -->
+        `;
+        document.getElementById("container").innerHTML = html;
+    } else if (tabId === "Sub 7") {
+        // Add content for Subject 7
+        const html = `
+            <h1>Assessment Details for Subject 7</h1>
+            <!-- Add form fields and other content for Subject 7 -->
+        `;
+        document.getElementById("container").innerHTML = html;
+    }
+}
+            
+            
+        </script>
+        
+                    
+     
+        
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.13/jspdf.plugin.autotable.min.js"></script>
+</body>
+
+</html>
